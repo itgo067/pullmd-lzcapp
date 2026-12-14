@@ -3,10 +3,9 @@ version: 3.22.2
 name: PullMD
 description: 将网页和 Reddit 内容提取为干净 Markdown 的自托管工具。
 author: Aeterna Labs
-license: AGPL-3.0-or-later
+license: AGPL-3.0
 homepage: https://github.com/AeternaLabsHQ/pullmd
 min_os_version: 1.5.0
-
 permissions:
   required:
     - net.internet
