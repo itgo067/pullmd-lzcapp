@@ -1,0 +1,79 @@
+usage: |
+  PullMD 默认以中文界面启动。
+
+  应用会访问互联网读取网页、Reddit 内容和页面资源，并将提取结果、分享链接、历史记录、用户与 OAuth 数据保存到持久化目录中，重启或升级后不会丢失。
+
+  默认不启用 PullMD 内置账号系统。如需对外公开访问，建议在环境变量中启用 PULLMD_AUTH_MODE=single-admin 并配置管理员邮箱和密码。
+
+application:
+  subdomain: pullmd
+  upstreams:
+    - location: /
+      backend: http://pullmd:3000
+      disable_trim_location: true
+
+services:
+  pullmd:
+    # upstream: ghcr.io/itgo067/pullmd:3.22.2
+    image: registry.lazycat.cloud/u34886459/mint13/pullmd:3.22.2
+    depends_on:
+      - trafilatura
+      - playwright
+    environment:
+      TZ: Asia/Shanghai
+      NODE_ENV: production
+      PORT: "3000"
+      PUBLIC_URL: "https://{{ .S.AppDomain }}"
+      PULLMD_DEFAULT_LANG: zh
+      TRAFILATURA_URL: http://trafilatura:8001/extract
+      PLAYWRIGHT_URL: http://playwright:8002/render
+      CACHE_DB: /lzcapp/var/cache.db
+      PULLMD_SITE_RECIPES: /lzcapp/var/site-recipes.json
+      DISABLE_PUBLIC_HISTORY: "false"
+      PULLMD_AUTH_MODE: disabled
+      REDDIT_CLIENT_ID: ""
+      REDDIT_CLIENT_SECRET: ""
+      REDDIT_USER_AGENT: ""
+    binds:
+      - /lzcapp/var:/lzcapp/var
+    setup_script: |
+      mkdir -p /lzcapp/var
+      chown -R app:app /lzcapp/var
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/api/config').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 40s
+
+  trafilatura:
+    # upstream: ghcr.io/itgo067/pullmd-trafilatura:3.22.2
+    image: registry.lazycat.cloud/u34886459/mint13/pullmd-trafilatura:3.22.2
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=3)"
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+
+  playwright:
+    # upstream: ghcr.io/itgo067/pullmd-playwright:3.22.2
+    image: registry.lazycat.cloud/u34886459/mint13/pullmd-playwright:3.22.2
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/health', timeout=3)"
+      interval: 30s
+      timeout: 10s
+      retries: 20
+      start_period: 90s

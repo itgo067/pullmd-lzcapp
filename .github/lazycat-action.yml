@@ -1,0 +1,50 @@
+version: 1
+
+project:
+  root: .
+  build_config: lzc-build.yml
+  package_file: package.yml
+  output: dist/pullmd.lpk
+  target_arch: amd64
+
+update:
+  strategy: publish
+  allow_downgrade: false
+  version_source:
+    type: image
+    image: pullmd
+
+build:
+  run_buildscript: false
+
+images:
+  - id: pullmd
+    target: service
+    service: pullmd
+    source: ghcr.io/itgo067/pullmd
+    channel: stable
+    tag_regex: '^\d+\.\d+\.\d+$'
+    delivery:
+      mode: lazycat
+  - id: pullmd-trafilatura
+    target: service
+    service: trafilatura
+    source: ghcr.io/itgo067/pullmd-trafilatura
+    channel: stable
+    tag_regex: '^\d+\.\d+\.\d+$'
+    delivery:
+      mode: lazycat
+  - id: pullmd-playwright
+    target: service
+    service: playwright
+    source: ghcr.io/itgo067/pullmd-playwright
+    channel: stable
+    tag_regex: '^\d+\.\d+\.\d+$'
+    delivery:
+      mode: lazycat
+
+stores:
+  official:
+    enabled: true
+    create_if_missing: true
+    skip_if_version_exists: true

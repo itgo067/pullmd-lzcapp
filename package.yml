@@ -1,0 +1,24 @@
+package: cloud.lazycat.mint.app.pullmd
+version: 3.22.2
+name: PullMD
+description: 将网页和 Reddit 内容提取为干净 Markdown 的自托管工具。
+author: Aeterna Labs
+license: AGPL-3.0-or-later
+homepage: https://github.com/AeternaLabsHQ/pullmd
+min_os_version: 1.5.0
+
+permissions:
+  required:
+    - net.internet
+  optional:
+    - net.lan
+locales:
+  zh-CN:
+    name: PullMD
+    description: 将网页和 Reddit 内容提取为干净 Markdown，支持缓存、分享链接、PWA、REST API 和 MCP。
+  en-US:
+    name: PullMD
+    description: Self-hosted URL-to-Markdown service with caching, share links, PWA, REST API, and MCP.
+unsupported_platforms:
+  - ios
+  - android
