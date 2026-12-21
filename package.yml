@@ -1,5 +1,5 @@
 package: cloud.lazycat.mint.app.pullmd
-version: 3.22.2
+version: 3.23.0
 name: PullMD
 description: 将网页和 Reddit 内容提取为干净 Markdown 的自托管工具。
 author: Aeterna Labs

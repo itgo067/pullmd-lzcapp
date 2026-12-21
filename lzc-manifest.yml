@@ -4,18 +4,16 @@ usage: |
   应用会访问互联网读取网页、Reddit 内容和页面资源，并将提取结果、分享链接、历史记录、用户与 OAuth 数据保存到持久化目录中，重启或升级后不会丢失。
 
   默认不启用 PullMD 内置账号系统。如需对外公开访问，建议在环境变量中启用 PULLMD_AUTH_MODE=single-admin 并配置管理员邮箱和密码。
-
 application:
   subdomain: pullmd
   upstreams:
     - location: /
       backend: http://pullmd:3000
       disable_trim_location: true
-
 services:
   pullmd:
-    # upstream: ghcr.io/itgo067/pullmd:3.22.2
-    image: registry.lazycat.cloud/u34886459/mint13/pullmd:3.22.2
+    # upstream: ghcr.io/itgo067/pullmd:3.23.0
+    image: registry.lazycat.cloud/u34886459/itgo067/pullmd:87daf04252adfc5b
     depends_on:
       - trafilatura
       - playwright
@@ -49,10 +47,9 @@ services:
       timeout: 10s
       retries: 10
       start_period: 40s
-
   trafilatura:
-    # upstream: ghcr.io/itgo067/pullmd-trafilatura:3.22.2
-    image: registry.lazycat.cloud/u34886459/mint13/pullmd-trafilatura:3.22.2
+    # upstream: ghcr.io/itgo067/pullmd-trafilatura:3.23.0
+    image: registry.lazycat.cloud/u34886459/itgo067/pullmd-trafilatura:3ee51dae88e70431
     healthcheck:
       test:
         - CMD
@@ -63,10 +60,9 @@ services:
       timeout: 10s
       retries: 10
       start_period: 30s
-
   playwright:
-    # upstream: ghcr.io/itgo067/pullmd-playwright:3.22.2
-    image: registry.lazycat.cloud/u34886459/mint13/pullmd-playwright:3.22.2
+    # upstream: ghcr.io/itgo067/pullmd-playwright:3.23.0
+    image: registry.lazycat.cloud/u34886459/itgo067/pullmd-playwright:181e0ad441f119b6
     healthcheck:
       test:
         - CMD
